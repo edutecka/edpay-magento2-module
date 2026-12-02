@@ -1,5 +1,9 @@
 # EDPay for Magento 2 / Adobe Commerce — Integration Preview
 
+## Version 1.6.1
+
+This patch updates release metadata and documents alignment with EDPay Partner API v1. The payment flow remains payment creation followed by hosted checkout at `/v1/payments/{id}/public-checkout`, with separate stable idempotency keys; request behavior is unchanged.
+
 This repository contains an early official integration preview for Magento 2 / Adobe Commerce. **It is not production-ready.** The current source does not provide complete Magento admin configuration or checkout/payment lifecycle wiring. Do not enable it on a live store or use it to collect real payments.
 
 The payment model creates a payment parent and then attaches hosted checkout to that payment. The webhook correlates successful events by the merchant reference. The notes below describe the current preview implementation.
