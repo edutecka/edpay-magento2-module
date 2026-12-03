@@ -77,8 +77,8 @@ class PaymentMethod extends AbstractMethod
         $order->getPayment()->setAdditionalInformation('edpay_payment_id', $paymentId);
         $order->getPayment()->setAdditionalInformation('edpay_payment_reference', (string) $orderId);
         $order->getPayment()->save();
-        return 'https://pay.edutecka.com/pay?' . http_build_query([
-            'token' => $token, 'pk' => $publicKey,
+        return 'https://pay.edutecka.com/pay/' . rawurlencode($token) . '?' . http_build_query([
+            'pk' => $publicKey,
         ], '', '&', PHP_QUERY_RFC3986);
     }
 }

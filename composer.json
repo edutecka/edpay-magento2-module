@@ -2,7 +2,7 @@
   "name": "edpay/magento2-module",
   "description": "EDPay payment module preview for Magento 2",
   "type": "magento2-module",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "license": "MIT",
   "authors": [
     {

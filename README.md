@@ -1,8 +1,11 @@
 # EDPay for Magento 2 / Adobe Commerce — Integration Preview
 
-## Version 1.6.1
+## Version 1.6.2
 
 This patch updates release metadata and documents alignment with EDPay Partner API v1. The payment flow remains payment creation followed by hosted checkout at `/v1/payments/{id}/public-checkout`, with separate stable idempotency keys; request behavior is unchanged.
+
+EDPay Wallet follows the hosted-checkout contract. This integration redirects the buyer to the EDPay-hosted checkout, where the buyer chooses account approval (device approval or email code) or QR when available. The integration does not make custom wallet authorization calls. For a custom server-to-server UI, `POST /v1/payments` returns `data.edpay_wallet.qr` as JSON metadata (`type=edpay-wallet-payment`, `version=1`, `challenge_id`), without an image, URL, link, amount, currency, or secret; generate the QR image locally and confirm payment through status or a verified webhook.
+
 
 This repository contains an early official integration preview for Magento 2 / Adobe Commerce. **It is not production-ready.** The current source does not provide complete Magento admin configuration or checkout/payment lifecycle wiring. Do not enable it on a live store or use it to collect real payments.
 
@@ -31,7 +34,7 @@ There is no Composer package or signed release archive documented for installati
 
 ## Current implementation and configuration gaps
 
-- The payment model creates one parent payment through `POST /v1/payments`, then starts hosted checkout through `POST /v1/payments/{id}/public-checkout`; it uses stable order-based idempotency keys and builds the hosted URL from the returned opaque token at `https://pay.edutecka.com/pay?token=...&pk=...`.
+- The payment model creates one parent payment through `POST /v1/payments`, then starts hosted checkout through `POST /v1/payments/{id}/public-checkout`; it uses stable order-based idempotency keys and builds the hosted URL from the returned opaque token at `https://pay.edutecka.com/pay/{token}?pk=...`.
 - The configured API URL defaults to https://api-pay.edutecka.com, the single EDPay API host. Test and live access use the same host; matching pk_test_... / sk_test_... or pk_live_... / sk_live_... prefixes determine the key mode.
 - The current repository does not include Magento admin configuration fields for the API URL, public/private keys or webhook secret, nor complete checkout commands that invoke the hosted-link method and redirect the customer. Add and verify that integration before attempting a checkout.
 - The checkout method requires a valid public/private API key pair from the same environment (`pk_test_...` with `sk_test_...`, or `pk_live_...` with `sk_live_...`) and rejects invalid pairs before contacting the API.
