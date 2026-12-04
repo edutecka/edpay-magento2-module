@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="edpay_webhook_events" resource="default" engine="innodb" comment="EDPay Processed Webhook Events">
+        <column xsi:type="varchar" name="event_id" nullable="false" length="128" comment="EDPay Event Identifier"/>
+        <column xsi:type="varchar" name="payment_id" nullable="false" length="100" comment="EDPay Payment Identifier"/>
+        <column xsi:type="varchar" name="reference" nullable="false" length="100" comment="Merchant Reference"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Magento Order Identifier"/>
+        <column xsi:type="bigint" name="amount_minor" unsigned="true" nullable="false" comment="Settled Amount in Minor Units"/>
+        <column xsi:type="char" name="currency" nullable="false" length="3" comment="Settlement Currency"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Processed At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="event_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="EDPAY_WEBHOOK_EVENTS_PAYMENT_ID">
+            <column name="payment_id"/>
+        </constraint>
+        <index referenceId="EDPAY_WEBHOOK_EVENTS_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+    </table>
+</schema>

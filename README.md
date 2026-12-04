@@ -1,6 +1,10 @@
 # EDPay for Magento 2 / Adobe Commerce — Integration Preview
 
-## Version 1.6.2
+## Version 1.6.3 (local patch; not released)
+
+This patch adds a durable webhook event ledger and serializes settlement by locking the Magento order row. A payment ID stored when checkout is created is used only to correlate the later signed `payment.succeeded` event; it is not treated as proof that the payment was already completed. Duplicate deliveries are checked against event ID, payment ID, order, reference, amount, and currency before acknowledging them.
+
+The isolated SQLite ledger contract test covers concurrent duplicate delivery, repeated payment IDs, and event-ID conflicts. SQLite does not prove Magento/MySQL/InnoDB transaction behavior or invoice lifecycle integration. Validate those against a disposable store using the exact supported Magento and MySQL/MariaDB versions before any production release.
 
 This patch updates release metadata and documents alignment with EDPay Partner API v1. The payment flow remains payment creation followed by hosted checkout at `/v1/payments/{id}/public-checkout`, with separate stable idempotency keys; request behavior is unchanged.
 
